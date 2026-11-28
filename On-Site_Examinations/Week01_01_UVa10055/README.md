@@ -122,17 +122,17 @@ Note any tests that initially failed and how the final solution resolved them.
 
 | Item | Fail Code | Correct Code |
 |---|---|---|
-| Logic |  |  |
-| Edge Cases |  |  |
-| Output Handling |  |  |
-| Complexity |  |  |
-| Code Quality |  |  |
+| Logic | `if (a-b>0)` / `else if (a-b<0)` — the equal case is not handled | `if (a-b>0)` / `else` — every case prints an answer |
+| Edge Cases | `a == b` prints nothing; values larger than the `int` range cannot be read | `a == b` prints `0`; values up to 2^32 are handled |
+| Output Handling | Some input lines produce no output | Every input line produces exactly one output line |
+| Complexity | O(1) per line | O(1) per line (unchanged) |
+| Code Quality | Uses `int` without checking the input range | Uses `long long`, which matches the problem's range |
 
 ### Reflection
 
-- **Root cause:** What specific assumption, knowledge gap, or coding habit caused the issue?
-- **Lesson learned:** What did debugging or reviewing this problem teach you?
-- **Next action:** What concrete step will you take when solving a similar problem again?
+- **Root cause:** I forgot that the two numbers can be the same, and in that case the answer should be `0`. I also did not check the input range, so `int` was not large enough.
+- **Lesson learned:** To meet the problem's requirements, I need to use `long long` when the values can be as large as 2^32, and make sure my conditions cover every case, including equality.
+- **Next action:** When a problem has large numbers, I will use `long long` directly from the start.
 
 ## 8. AI Usage Disclaimer
 

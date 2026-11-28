@@ -65,21 +65,32 @@ Show the relevant code that failed first, then show the corrected version. If th
 ### Fail Code
 
 ```cpp
-#include <bits/stdc++.h>
-
+#include <iostream>
 using namespace std;
-
-// Paste the incorrect, incomplete, or rejected version here.
-
-int main() {
+int main(){
+    long long n;
+    int z=100;
+    while(cin>>n && n>=-1 && z!=1 && n<1000000001){
+        long long i,a,b=n/3,all=0;
+        long long j=1;
+        for(i=0;i<=b;i++){
+            a = n % 3;
+            n /= 3;
+            all += a * j;
+            j *= 10;
+            }
+            cout<<all<<endl;
+            z-=1;
+        }
     return 0;
 }
 ```
 
 **Why it failed:**
 
-- State the direct technical cause (for example: incorrect condition, missing boundary case, or invalid complexity).
-- Identify the input or scenario that exposes the problem.
+- **Negative input not stopping:** the loop condition `n >= -1` lets `-1` through, so the program prints `-1` before the input ends. The problem says the input ends with a negative number, so the condition should be `n >= 0`.
+- **Only 99 test cases:** the counter `z` starts at 100 and the loop stops when `z == 1`, so at most 99 numbers are processed. The problem has no such limit.
+- **Too many loop iterations:** the `for` loop runs `n/3 + 1` times although only about log3(n) iterations are needed. For n = 10^9 this takes almost a second, which can exceed the time limit with many test cases.
 
 ### Correct Code
 
@@ -106,10 +117,9 @@ Record representative tests used to verify the solution.
 
 | Test Category | Input Summary | Expected Result | Actual Result | Purpose |
 |---|---|---|---|---|
-| Normal case |  |  |  |  |
-| Boundary case |  |  |  |  |
-| Edge case |  |  |  |  |
-| Stress case (if applicable) |  |  |  |  |
+| Normal case | `32 / 121 / 0 / -1` | `1012 / 11111 / 0` | Fail: `1012 / 11111 / 0 / -1` | Sample-style input, ends with a negative number |
+| Edge case | `-5` | (no output) | Fail: (no output) | A negative number must stop the program |
+| Stress case (if applicable) | 121 lines of input | (120 lines of 12) | Fail: 99 lines printed | More than 99 test cases |
 
 Note any tests that initially failed and how the final solution resolved them.
 
@@ -142,7 +152,7 @@ Record which AI tools, if any, were used for each problem and how they were used
 
 | Problem ID / Title | AI Tool Used | How It Was Used | Verification Performed Independently |
 |---|---|---|---|
-|  |  |  |  |
+| UVa 11185 | Claude (Claude Code) | Ran my in-class code on the sample and extra test cases, diagnosed why it fails, and drafted the Fail Code explanation and test table | (to be filled in: how I checked the diagnosis myself) |
 
 ## 9. Final Re-review Checklist
 

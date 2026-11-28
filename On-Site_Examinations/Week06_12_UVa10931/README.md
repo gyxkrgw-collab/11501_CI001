@@ -65,21 +65,32 @@ Show the relevant code that failed first, then show the corrected version. If th
 ### Fail Code
 
 ```cpp
-#include <bits/stdc++.h>
-
+#include <iostream>
 using namespace std;
-
-// Paste the incorrect, incomplete, or rejected version here.
-
-int main() {
+int main(){
+    int n;
+    while(cin>>n && n!=0 && 1<=n<=2147483647){
+        int i,a,b=n/2,all=0,c=n,d=0;
+        int j=1;
+        for(i=0;i<=b;i++){
+            a = n % 2;
+            n /= 2;
+            all += a * j;
+            j *= 10;
+            if(a==1)
+                d+=1;
+            }
+            cout<<"The parity of "<<all<<" is "<<d<<" (mod 2)."<<endl;
+        }
     return 0;
 }
 ```
 
 **Why it failed:**
 
-- State the direct technical cause (for example: incorrect condition, missing boundary case, or invalid complexity).
-- Identify the input or scenario that exposes the problem.
+- **Overflow:** the binary representation is stored as a decimal number in an `int` (`all += a * j; j *= 10;`). The binary form of 1024 has 11 digits, so `all` becomes 10,000,000,000, which is larger than the `int` limit (about 2.1 × 10^9). Failing input: `1024` (expected `10000000000`, my program printed `1410065408`).
+- Even `long long` would not work, because inputs up to 2^31 need 31 binary digits. The binary digits should be stored in a `string`.
+- The `for` loop also runs `n/2 + 1` times instead of only until `n` becomes 0, which is very slow for large inputs.
 
 ### Correct Code
 
@@ -106,10 +117,8 @@ Record representative tests used to verify the solution.
 
 | Test Category | Input Summary | Expected Result | Actual Result | Purpose |
 |---|---|---|---|---|
-| Normal case |  |  |  |  |
-| Boundary case |  |  |  |  |
-| Edge case |  |  |  |  |
-| Stress case (if applicable) |  |  |  |  |
+| Normal case | `1 / 2 / 10 / 21 / 0` | `The parity of 1 is 1 (mod 2). / The parity of 10 is 1 (mod 2). / The parity of 1010 is 2 (mod 2). / The parity of 10101 is 3 (mod 2).` | Fail: `The parity of 1 is 1 (mod 2). / The parity of 10 is 1 (mod 2). / The parity of 1010 is 2 (mod 2). / The parity of 10101 is 3 (mod 2).` | Sample input from the problem |
+| Edge case | `1024 / 0` | `The parity of 10000000000 is 1 (mod 2).` | Fail: `The parity of 1410065408 is 1 (mod 2).` | Binary representation longer than 10 digits |
 
 Note any tests that initially failed and how the final solution resolved them.
 
@@ -142,7 +151,7 @@ Record which AI tools, if any, were used for each problem and how they were used
 
 | Problem ID / Title | AI Tool Used | How It Was Used | Verification Performed Independently |
 |---|---|---|---|
-|  |  |  |  |
+| UVa 10931 | Claude (Claude Code) | Ran my in-class code on the sample and extra test cases, diagnosed why it fails, and drafted the Fail Code explanation and test table | (to be filled in: how I checked the diagnosis myself) |
 
 ## 9. Final Re-review Checklist
 

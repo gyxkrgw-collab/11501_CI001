@@ -65,21 +65,31 @@ Show the relevant code that failed first, then show the corrected version. If th
 ### Fail Code
 
 ```cpp
-#include <bits/stdc++.h>
-
+#include <iostream>
 using namespace std;
-
-// Paste the incorrect, incomplete, or rejected version here.
-
-int main() {
-    return 0;
+int main(){
+  int h,m,H,M;
+  while(cin>>h>>m>>H>>M){ //輸入
+    //如果不再範圍內或是全都是0就停
+    if((H==0&&M==0&&h==0&&m==0)||(0>h||h>23)||(0>H||H>23)||(0>m||m>59)||(0>M||M>59))
+        break;
+    //計算總睡眠時間然後直接輸出
+    if(H>h)
+    	cout<<(H-h)*60+(M-m)<<endl;
+    else if(H<h)
+    	cout<<(24-h+H)*60+(M-m)<<endl;
+    else if(H==h)
+    	cout<<24*60+(M-m)<<endl;
+  }
+  return 0;
 }
 ```
 
 **Why it failed:**
 
-- State the direct technical cause (for example: incorrect condition, missing boundary case, or invalid complexity).
-- Identify the input or scenario that exposes the problem.
+- **Wrong branch for the same hour:** when `H == h`, the program always prints `24*60 + (M-m)`, i.e. it assumes the alarm rings almost a full day later.
+- That is only correct when the wake-up minute is earlier (`M < m`). When `M > m`, the alarm rings within the same hour. Failing input: `10 0 10 30` (expected `30`, my program printed `1470`).
+- The sample input does not contain this case, so the bug was not visible with the sample.
 
 ### Correct Code
 
@@ -106,10 +116,8 @@ Record representative tests used to verify the solution.
 
 | Test Category | Input Summary | Expected Result | Actual Result | Purpose |
 |---|---|---|---|---|
-| Normal case |  |  |  |  |
-| Boundary case |  |  |  |  |
-| Edge case |  |  |  |  |
-| Stress case (if applicable) |  |  |  |  |
+| Normal case | `1 5 3 5 / 23 59 0 34 / 21 33 21 10 / 0 0 0 0` | `120 / 35 / 1417` | Fail: `120 / 35 / 1417` | Sample input from the problem |
+| Edge case | `10 0 10 30 / 0 0 0 0` | `30` | Fail: `1470` | Same hour, wake-up minute is later |
 
 Note any tests that initially failed and how the final solution resolved them.
 
@@ -142,7 +150,7 @@ Record which AI tools, if any, were used for each problem and how they were used
 
 | Problem ID / Title | AI Tool Used | How It Was Used | Verification Performed Independently |
 |---|---|---|---|
-|  |  |  |  |
+| UVa 11677 | Claude (Claude Code) | Ran my in-class code on the sample and extra test cases, diagnosed why it fails, and drafted the Fail Code explanation and test table | (to be filled in: how I checked the diagnosis myself) |
 
 ## 9. Final Re-review Checklist
 

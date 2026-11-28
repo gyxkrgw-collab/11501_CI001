@@ -104,10 +104,7 @@ Record representative tests used to verify the solution.
 
 | Test Category | Input Summary | Expected Result | Actual Result | Purpose |
 |---|---|---|---|---|
-| Normal case |  |  |  |  |
-| Boundary case |  |  |  |  |
-| Edge case |  |  |  |  |
-| Stress case (if applicable) |  |  |  |  |
+| Normal case | `dog ogday / cat atcay / pig igpay / froot ootfray / loops oopslay /  / atcay / ittenkay / oopslay` | `cat / eh / loops` | Fail: `C++` | Sample input from the problem |
 
 Note any tests that initially failed and how the final solution resolved them.
 
@@ -140,7 +137,7 @@ Record which AI tools, if any, were used for each problem and how they were used
 
 | Problem ID / Title | AI Tool Used | How It Was Used | Verification Performed Independently |
 |---|---|---|---|
-|  |  |  |  |
+| UVa 10282 | Claude (Claude Code) | Ran my in-class code on the sample and extra test cases, diagnosed why it fails, and drafted the Fail Code explanation and test table | (to be filled in: how I checked the diagnosis myself) |
 
 ## 9. Final Re-review Checklist
 

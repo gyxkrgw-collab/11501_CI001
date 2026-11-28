@@ -65,21 +65,25 @@ Show the relevant code that failed first, then show the corrected version. If th
 ### Fail Code
 
 ```cpp
-#include <bits/stdc++.h>
-
+#include<bits/stdc++.h>
 using namespace std;
-
-// Paste the incorrect, incomplete, or rejected version here.
-
-int main() {
-    return 0;
+int main(){
+    string line;
+    while(getline(cin,line)){
+        for (char &c:line){
+            if(c=='"'){
+                c='`';
+            }
+        }
+        cout<<line<<endl;
+    }
 }
 ```
 
 **Why it failed:**
 
-- State the direct technical cause (for example: incorrect condition, missing boundary case, or invalid complexity).
-- Identify the input or scenario that exposes the problem.
+- **Incomplete:** every `"` is replaced by a single backtick. The problem requires two characters: ` `` ` for an opening quote and `''` for a closing quote.
+- **No alternation:** opening and closing quotes must alternate, and the state must be kept across lines (in the sample, a quote opens on line 1 and closes on line 2). The program has no variable that remembers whether the next quote is opening or closing.
 
 ### Correct Code
 
@@ -106,10 +110,7 @@ Record representative tests used to verify the solution.
 
 | Test Category | Input Summary | Expected Result | Actual Result | Purpose |
 |---|---|---|---|---|
-| Normal case |  |  |  |  |
-| Boundary case |  |  |  |  |
-| Edge case |  |  |  |  |
-| Stress case (if applicable) |  |  |  |  |
+| Normal case | `"To be or not to be," quoth the Bard, "that / is the question".` | ```To be or not to be,'' quoth the Bard, ``that / is the question''.` | Fail: ``To be or not to be,` quoth the Bard, `that / is the question`.` | Sample input from the problem (a quote spans two lines) |
 
 Note any tests that initially failed and how the final solution resolved them.
 
@@ -142,7 +143,7 @@ Record which AI tools, if any, were used for each problem and how they were used
 
 | Problem ID / Title | AI Tool Used | How It Was Used | Verification Performed Independently |
 |---|---|---|---|
-|  |  |  |  |
+| UVa 272 | Claude (Claude Code) | Ran my in-class code on the sample and extra test cases, diagnosed why it fails, and drafted the Fail Code explanation and test table | (to be filled in: how I checked the diagnosis myself) |
 
 ## 9. Final Re-review Checklist
 

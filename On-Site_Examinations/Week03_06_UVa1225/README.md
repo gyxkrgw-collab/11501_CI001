@@ -65,21 +65,17 @@ Show the relevant code that failed first, then show the corrected version. If th
 ### Fail Code
 
 ```cpp
-#include <bits/stdc++.h>
-
+#include <iostream>
 using namespace std;
-
-// Paste the incorrect, incomplete, or rejected version here.
-
-int main() {
-    return 0;
+int main(){
+  return 0;
 }
 ```
 
 **Why it failed:**
 
-- State the direct technical cause (for example: incorrect condition, missing boundary case, or invalid complexity).
-- Identify the input or scenario that exposes the problem.
+- **Incomplete:** an empty program was submitted in class. It reads no input and prints nothing, so it fails every test case.
+- What was missing: a counter array `cnt[10]` reset for each test case, a loop from 1 to N, splitting each number into digits with `% 10` and `/ 10`, and printing the 10 counts separated by single spaces (no trailing space).
 
 ### Correct Code
 
@@ -106,10 +102,7 @@ Record representative tests used to verify the solution.
 
 | Test Category | Input Summary | Expected Result | Actual Result | Purpose |
 |---|---|---|---|---|
-| Normal case |  |  |  |  |
-| Boundary case |  |  |  |  |
-| Edge case |  |  |  |  |
-| Stress case (if applicable) |  |  |  |  |
+| Normal case | `2 / 3 / 13` | `0 1 1 1 0 0 0 0 0 0 / 1 6 2 2 1 1 1 1 1 1` | Fail: (no output) | Sample input from the problem |
 
 Note any tests that initially failed and how the final solution resolved them.
 
@@ -142,7 +135,7 @@ Record which AI tools, if any, were used for each problem and how they were used
 
 | Problem ID / Title | AI Tool Used | How It Was Used | Verification Performed Independently |
 |---|---|---|---|
-|  |  |  |  |
+| UVa 1225 | Claude (Claude Code) | Ran my in-class code on the sample and extra test cases, diagnosed why it fails, and drafted the Fail Code explanation and test table | (to be filled in: how I checked the diagnosis myself) |
 
 ## 9. Final Re-review Checklist
 

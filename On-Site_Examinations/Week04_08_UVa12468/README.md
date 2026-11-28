@@ -64,41 +64,29 @@ Show the relevant code that failed first, then show the corrected version. If th
 
 ### Fail Code
 
-```cpp
-#include <bits/stdc++.h>
-
-using namespace std;
-
-// Paste the incorrect, incomplete, or rejected version here.
-
-int main() {
-    return 0;
-}
-```
-
-**Why it failed:**
-
-- State the direct technical cause (for example: incorrect condition, missing boundary case, or invalid complexity).
-- Identify the input or scenario that exposes the problem.
+This problem was accepted on the first submission, so there is no failing version.
 
 ### Correct Code
 
 ```cpp
-#include <bits/stdc++.h>
-
+#include <iostream>
+#include <cmath>
+#include <algorithm>
 using namespace std;
-
-// Paste the corrected or accepted version here.
-
-int main() {
+int main(){
+    int a,b;
+    while(cin>>a>>b&&(a!=-1||b!=-1)){
+        int diff=abs(a-b);
+        int ans=min(diff,100-diff);
+        cout<<ans<<endl;
+    }
     return 0;
 }
 ```
 
 **Why it works:**
 
-- Explain the invariant, key condition, or reasoning that establishes correctness.
-- Explain how the correction handles the previously failing scenario.
+- (to be written in my own words)
 
 ## 6. Test Evidence
 
@@ -106,10 +94,9 @@ Record representative tests used to verify the solution.
 
 | Test Category | Input Summary | Expected Result | Actual Result | Purpose |
 |---|---|---|---|---|
-| Normal case |  |  |  |  |
-| Boundary case |  |  |  |  |
-| Edge case |  |  |  |  |
-| Stress case (if applicable) |  |  |  |  |
+| Normal case | `3 9 / 0 99 / 12 27 / -1 -1` | `6 / 1 / 15` | `6 / 1 / 15` | Sample input from the problem |
+| Boundary case | `5 5 / -1 -1` | `0` | `0` | Already on the target channel |
+| Edge case | `0 50 / -1 -1` | `50` | `50` | Both directions need the same number of presses |
 
 Note any tests that initially failed and how the final solution resolved them.
 
@@ -142,7 +129,7 @@ Record which AI tools, if any, were used for each problem and how they were used
 
 | Problem ID / Title | AI Tool Used | How It Was Used | Verification Performed Independently |
 |---|---|---|---|
-|  |  |  |  |
+| UVa 12468 | Claude (Claude Code) | Ran my code on the sample and extra test cases and drafted the test table | (to be filled in: how I checked the results myself) |
 
 ## 9. Final Re-review Checklist
 

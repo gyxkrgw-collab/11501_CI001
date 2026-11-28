@@ -9,8 +9,8 @@ Use this template to document your problem-solving process and identify concrete
 - **Problem Title:** Simply Subsets
 - **Problem Link:** [https://onlinejudge.org/external/4/496.pdf](https://onlinejudge.org/external/4/496.pdf)
 - **Language / Version:** C++17
-- **Submission Result:** Accepted / Wrong Answer / Time Limit Exceeded / Runtime Error / Other
-- **Source Code (Initial/Fail):** [src/UVa496.cpp](./src/UVa496.cpp)
+- **Submission Result:** Not submitted in class — solution in progress
+- **Source Code (Initial/Fail):** None (no code was submitted in class)
 - **Source Code (Final/Accepted):** [src/UVa496.cpp](./src/UVa496.cpp)
 - **Review Date:** 
 
@@ -64,22 +64,12 @@ Show the relevant code that failed first, then show the corrected version. If th
 
 ### Fail Code
 
-```cpp
-#include <bits/stdc++.h>
-
-using namespace std;
-
-// Paste the incorrect, incomplete, or rejected version here.
-
-int main() {
-    return 0;
-}
-```
+No code was submitted for this problem during the in-class examination.
 
 **Why it failed:**
 
-- State the direct technical cause (for example: incorrect condition, missing boundary case, or invalid complexity).
-- Identify the input or scenario that exposes the problem.
+- I did not submit a solution in class, so there is no version to test.
+- The task is to compare two sets of integers and print whether they are equal, one is a proper subset of the other, disjoint, or neither. A solution will be written and submitted later in the semester.
 
 ### Correct Code
 
@@ -106,7 +96,7 @@ Record representative tests used to verify the solution.
 
 | Test Category | Input Summary | Expected Result | Actual Result | Purpose |
 |---|---|---|---|---|
-| Normal case |  |  |  |  |
+| Normal case | UVa 496 | Claude (Claude Code) | Organized the archive folder and summarized the problem requirements | (to be filled in after I write my own solution) |
 | Boundary case |  |  |  |  |
 | Edge case |  |  |  |  |
 | Stress case (if applicable) |  |  |  |  |

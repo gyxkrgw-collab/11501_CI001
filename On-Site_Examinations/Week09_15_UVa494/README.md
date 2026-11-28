@@ -66,20 +66,29 @@ Show the relevant code that failed first, then show the corrected version. If th
 
 ```cpp
 #include <bits/stdc++.h>
-
 using namespace std;
-
-// Paste the incorrect, incomplete, or rejected version here.
-
-int main() {
-    return 0;
+int main(){
+    string line;
+    while(getline(cin,line)){
+        int count=0;
+        bool a=false;
+        for(int i=0;i<line.size();i++){
+            if(line[i]==' '&& ((line[i+1]>64 && line[i+1]<91)||(line[i+1]>96 && line[i+1]<123)))
+                count++;
+        }
+      if((line[0]>64 && line[0]<91)||(line[0]>96 && line[0]<123))
+        cout<<count+1<<endl;
+      else
+        cout<<count<<endl;
+    }
 }
 ```
 
 **Why it failed:**
 
-- State the direct technical cause (for example: incorrect condition, missing boundary case, or invalid complexity).
-- Identify the input or scenario that exposes the problem.
+- **Wrong definition of a word:** the program only counts a new word when a letter follows a space. The problem defines a word as a consecutive sequence of letters, so any non-letter character (comma, apostrophe, digit, ...) is a separator.
+- Failing inputs: `Hello,world` (expected `2`, my program printed `1`) and `it's` (expected `2`, printed `1`).
+- The sample input only uses spaces between words, so the bug was not visible with the sample.
 
 ### Correct Code
 
@@ -106,10 +115,9 @@ Record representative tests used to verify the solution.
 
 | Test Category | Input Summary | Expected Result | Actual Result | Purpose |
 |---|---|---|---|---|
-| Normal case |  |  |  |  |
-| Boundary case |  |  |  |  |
-| Edge case |  |  |  |  |
-| Stress case (if applicable) |  |  |  |  |
+| Normal case | `Meep Meep! / I tot I taw a putty tat.` | `2 / 7` | Fail: `2 / 7` | Sample input from the problem |
+| Edge case | `Hello,world` | `2` | Fail: `1` | Words separated by a comma, not a space |
+| Edge case | `it's` | `2` | Fail: `1` | An apostrophe splits a word |
 
 Note any tests that initially failed and how the final solution resolved them.
 
@@ -142,7 +150,7 @@ Record which AI tools, if any, were used for each problem and how they were used
 
 | Problem ID / Title | AI Tool Used | How It Was Used | Verification Performed Independently |
 |---|---|---|---|
-|  |  |  |  |
+| UVa 494 | Claude (Claude Code) | Ran my in-class code on the sample and extra test cases, diagnosed why it fails, and drafted the Fail Code explanation and test table | (to be filled in: how I checked the diagnosis myself) |
 
 ## 9. Final Re-review Checklist
 

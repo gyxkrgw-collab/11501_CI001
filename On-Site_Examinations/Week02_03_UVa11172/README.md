@@ -64,41 +64,47 @@ Show the relevant code that failed first, then show the corrected version. If th
 
 ### Fail Code
 
-```cpp
-#include <bits/stdc++.h>
-
-using namespace std;
-
-// Paste the incorrect, incomplete, or rejected version here.
-
-int main() {
-    return 0;
-}
-```
-
-**Why it failed:**
-
-- State the direct technical cause (for example: incorrect condition, missing boundary case, or invalid complexity).
-- Identify the input or scenario that exposes the problem.
+This problem was accepted on the first submission, so there is no failing version.
 
 ### Correct Code
 
 ```cpp
-#include <bits/stdc++.h>
-
+#include <iostream>
 using namespace std;
 
-// Paste the corrected or accepted version here.
-
 int main() {
+    // Q1: What variables are needed for this task?
+    int i,a,b,t;
+
+    // Q2: How many test cases are there?
+    cin >> t;
+
+    // Q3: Use a loop that runs exactly t times.
+    for (i=0;i<t;i++) {
+        // Q4: Read the two integer values to compare.
+        cin >> a >> b;
+
+        // Q5: Use comparison to decide the relationship between a and b.
+        // Complete the if/else structure below.
+        if (a>b) {
+            cout << ">"<<endl;
+        }
+        else if(a<b){
+            cout<<"<"<<endl;
+        }
+        else{
+            cout << "="<<endl;
+        }
+    }
+
+    // Q8: What should main() return when the program finishes successfully?
     return 0;
 }
 ```
 
 **Why it works:**
 
-- Explain the invariant, key condition, or reasoning that establishes correctness.
-- Explain how the correction handles the previously failing scenario.
+- (to be written in my own words)
 
 ## 6. Test Evidence
 
@@ -106,10 +112,9 @@ Record representative tests used to verify the solution.
 
 | Test Category | Input Summary | Expected Result | Actual Result | Purpose |
 |---|---|---|---|---|
-| Normal case |  |  |  |  |
-| Boundary case |  |  |  |  |
-| Edge case |  |  |  |  |
-| Stress case (if applicable) |  |  |  |  |
+| Normal case | `2 / 10 20 / 20 10` | `< / >` | `< / >` | Both strict comparisons |
+| Boundary case | `1 / 10 10` | `=` | `=` | Equal values |
+| Edge case | `1 / -1000000000 1000000000` | `<` | `<` | Negative and large values |
 
 Note any tests that initially failed and how the final solution resolved them.
 
@@ -142,7 +147,7 @@ Record which AI tools, if any, were used for each problem and how they were used
 
 | Problem ID / Title | AI Tool Used | How It Was Used | Verification Performed Independently |
 |---|---|---|---|
-|  |  |  |  |
+| UVa 11172 | Claude (Claude Code) | Ran my code on the sample and extra test cases and drafted the test table | (to be filled in: how I checked the results myself) |
 
 ## 9. Final Re-review Checklist
 

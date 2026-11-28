@@ -66,20 +66,20 @@ Show the relevant code that failed first, then show the corrected version. If th
 
 ```cpp
 #include <bits/stdc++.h>
-
 using namespace std;
-
-// Paste the incorrect, incomplete, or rejected version here.
-
-int main() {
-    return 0;
+int main(){
+    string line;
+    while(getline(cin, line)){
+        for(char &c : line) c=c-7;
+        cout<<line<<'\n';
+    }
 }
 ```
 
 **Why it failed:**
 
-- State the direct technical cause (for example: incorrect condition, missing boundary case, or invalid complexity).
-- Identify the input or scenario that exposes the problem.
+- The decoding rule (subtract 7 from every character) is correct: the sample line is decoded correctly.
+- **Suspected cause (not yet confirmed on the judge):** if the judge's input uses Windows line endings, `getline` keeps the `\r` at the end of each line. The program also subtracts 7 from `\r`, which prints an invisible control character (ASCII 6) at the end of every line, so the output no longer matches.
 
 ### Correct Code
 
@@ -106,10 +106,8 @@ Record representative tests used to verify the solution.
 
 | Test Category | Input Summary | Expected Result | Actual Result | Purpose |
 |---|---|---|---|---|
-| Normal case |  |  |  |  |
-| Boundary case |  |  |  |  |
-| Edge case |  |  |  |  |
-| Stress case (if applicable) |  |  |  |  |
+| Normal case | `1PIT'pz'h'{yhklthyr'vm'{ol'Pu{lyuh{pvuhs'I\|zpulzz'Thjopulz'Jvywvyh{pvu5` | `*IBM is a trademark of the International Business Machines Corporation.` | Fail: `*IBM is a trademark of the International Business Machines Corporation.` | Sample line from the problem |
+| Edge case | `1PIT'pz'h'{yhklthyr'vm'{ol'Pu{lyuh{pvuhs'I\|zpulzz'Thjopulz'Jvywvyh{pvu5\r` | `*IBM is a trademark of the International Business Machines Corporation.` | Fail: `*IBM is a trademark of the International Business Machines Corporation.<ASCII 6>` | Input with Windows line endings (\r\n) |
 
 Note any tests that initially failed and how the final solution resolved them.
 
@@ -142,7 +140,7 @@ Record which AI tools, if any, were used for each problem and how they were used
 
 | Problem ID / Title | AI Tool Used | How It Was Used | Verification Performed Independently |
 |---|---|---|---|
-|  |  |  |  |
+| UVa 458 | Claude (Claude Code) | Ran my in-class code on the sample and extra test cases, diagnosed why it fails, and drafted the Fail Code explanation and test table | (to be filled in: how I checked the diagnosis myself) |
 
 ## 9. Final Re-review Checklist
 

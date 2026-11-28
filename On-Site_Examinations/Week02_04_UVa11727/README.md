@@ -65,40 +65,82 @@ Show the relevant code that failed first, then show the corrected version. If th
 ### Fail Code
 
 ```cpp
-#include <bits/stdc++.h>
-
+#include <iostream>
 using namespace std;
 
-// Paste the incorrect, incomplete, or rejected version here.
-
 int main() {
+    // Q1: How many test cases are there?
+    int t,i;
+
+    // Q2: Read the number of test cases.
+    cin >> t;
+
+    // Q3: Repeat the following process t times.
+    for (i=0;i<t;i++) {
+        // Q4: Read the three salaries.
+        int a, b, c;
+        cin >> a >> b >> c;
+
+        // Q5: Use comparisons to find the median salary.
+        // The median is the value that is neither the largest nor the smallest.
+        if ((a>b && b>c) || (c>b && b>a)) {
+            cout << "Case " << i << ": " << b << endl;
+        } else if ((b>a && a>c) || (c>a && a>b)) {
+            cout << "Case " << i << ": " <<a << endl;
+        } else {
+            cout << "Case " << i << ": " <<c << endl;
+        }
+    }
+
+    // Q6: What value should main() return when the program finishes successfully?
     return 0;
 }
 ```
 
 **Why it failed:**
 
-- State the direct technical cause (for example: incorrect condition, missing boundary case, or invalid complexity).
-- Identify the input or scenario that exposes the problem.
+- **Wrong case number:** the loop variable `i` starts at 0, and the program prints `"Case " << i`, so the output starts at `Case 0:`. The problem requires case numbers starting from 1.
+- Failing input: the sample input. Expected `Case 1: 2000`, my program printed `Case 0: 2000`.
 
 ### Correct Code
 
 ```cpp
-#include <bits/stdc++.h>
-
+#include <iostream>
 using namespace std;
 
-// Paste the corrected or accepted version here.
-
 int main() {
+    // Q1: How many test cases are there?
+    int t,i;
+
+    // Q2: Read the number of test cases.
+    cin >> t;
+
+    // Q3: Repeat the following process t times.
+    for (i=0;i<t;i++) {
+        // Q4: Read the three salaries.
+        int a, b, c;
+        cin >> a >> b >> c;
+
+        // Q5: Use comparisons to find the median salary.
+        // The median is the value that is neither the largest nor the smallest.
+        if ((a>b && b>c) || (c>b && b>a)) {
+            cout << "Case " << i+1 << ": " << b << endl;
+        } else if ((b>a && a>c) || (c>a && a>b)) {
+            cout << "Case " << i+1 << ": " <<a << endl;
+        } else {
+            cout << "Case " << i+1 << ": " <<c << endl;
+        }
+    }
+
+    // Q6: What value should main() return when the program finishes successfully?
     return 0;
 }
 ```
 
 **Why it works:**
 
-- Explain the invariant, key condition, or reasoning that establishes correctness.
-- Explain how the correction handles the previously failing scenario.
+- Printing `i+1` instead of `i` makes the case numbers start from 1, while the loop still runs exactly `t` times.
+- The median logic was already correct: the median is the value that is larger than one salary and smaller than the other.
 
 ## 6. Test Evidence
 
@@ -106,10 +148,8 @@ Record representative tests used to verify the solution.
 
 | Test Category | Input Summary | Expected Result | Actual Result | Purpose |
 |---|---|---|---|---|
-| Normal case |  |  |  |  |
-| Boundary case |  |  |  |  |
-| Edge case |  |  |  |  |
-| Stress case (if applicable) |  |  |  |  |
+| Normal case | `3 / 1000 2000 3000 / 3000 2500 1500 / 1500 1200 1800` | `Case 1: 2000 / Case 2: 2500 / Case 3: 1500` | Fail: `Case 0: 2000 / Case 1: 2500 / Case 2: 1500`<br>Final: `Case 1: 2000 / Case 2: 2500 / Case 3: 1500` | Sample input from the problem |
+| Boundary case | `1 / 1000 1001 1002` | `Case 1: 1001` | Fail: `Case 0: 1001`<br>Final: `Case 1: 1001` | Single test case, consecutive salaries |
 
 Note any tests that initially failed and how the final solution resolved them.
 
@@ -142,7 +182,7 @@ Record which AI tools, if any, were used for each problem and how they were used
 
 | Problem ID / Title | AI Tool Used | How It Was Used | Verification Performed Independently |
 |---|---|---|---|
-|  |  |  |  |
+| UVa 11727 | Claude (Claude Code) | Ran my in-class code on the sample and extra test cases, diagnosed why it fails, and drafted the Fail Code explanation and test table | (to be filled in: how I checked the diagnosis myself) |
 
 ## 9. Final Re-review Checklist
 

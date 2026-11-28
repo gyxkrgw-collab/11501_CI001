@@ -64,41 +64,36 @@ Show the relevant code that failed first, then show the corrected version. If th
 
 ### Fail Code
 
-```cpp
-#include <bits/stdc++.h>
-
-using namespace std;
-
-// Paste the incorrect, incomplete, or rejected version here.
-
-int main() {
-    return 0;
-}
-```
-
-**Why it failed:**
-
-- State the direct technical cause (for example: incorrect condition, missing boundary case, or invalid complexity).
-- Identify the input or scenario that exposes the problem.
+This problem was accepted on the first submission, so there is no failing version.
 
 ### Correct Code
 
 ```cpp
-#include <bits/stdc++.h>
-
+#include <iostream>
 using namespace std;
-
-// Paste the corrected or accepted version here.
-
-int main() {
-    return 0;
-}
+int main(){
+    int a,b,e=0;
+    while(cin>>a>>b && (a!=0 && b!=0 && e<=201)){
+    int i,c=0,d=0;
+    for(i=316;i>=1;i--){
+        if(i*i<=b)
+             c++;
+    }
+    for(i=1;i<=316;i++){
+        if(i*i<=a && i*i != a)
+        d++;
+    }
+    // cout<<c-d+1<<endl;
+     cout<<c-d<<endl;
+      e++;
+    }
+return 0;
+    }
 ```
 
 **Why it works:**
 
-- Explain the invariant, key condition, or reasoning that establishes correctness.
-- Explain how the correction handles the previously failing scenario.
+- (to be written in my own words)
 
 ## 6. Test Evidence
 
@@ -106,10 +101,9 @@ Record representative tests used to verify the solution.
 
 | Test Category | Input Summary | Expected Result | Actual Result | Purpose |
 |---|---|---|---|---|
-| Normal case |  |  |  |  |
-| Boundary case |  |  |  |  |
-| Edge case |  |  |  |  |
-| Stress case (if applicable) |  |  |  |  |
+| Normal case | `1 4 / 1 10 / 0 0` | `2 / 3` | `2 / 3` | Sample input from the problem |
+| Boundary case | `4 4 / 2 3 / 0 0` | `1 / 0` | `1 / 0` | a = b is a square / no square in range |
+| Edge case | `1 100000 / 0 0` | `316` | `316` | Largest range |
 
 Note any tests that initially failed and how the final solution resolved them.
 
@@ -142,7 +136,7 @@ Record which AI tools, if any, were used for each problem and how they were used
 
 | Problem ID / Title | AI Tool Used | How It Was Used | Verification Performed Independently |
 |---|---|---|---|
-|  |  |  |  |
+| UVa 11461 | Claude (Claude Code) | Ran my code on the sample and extra test cases and drafted the test table | (to be filled in: how I checked the results myself) |
 
 ## 9. Final Re-review Checklist
 

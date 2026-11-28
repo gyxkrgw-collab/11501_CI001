@@ -16,12 +16,10 @@ Use this template to document your problem-solving process and identify concrete
 
 ## 2. Problem Statement in My Own Words
 
-Describe the problem in your own language. Do not copy the original statement.
-
-- What is the input?
-- What is the expected output?
-- What are the main rules or constraints?
-- What is the core task you must solve?
+- **Input:** Each line has two numbers: the number of soldiers in Hashmat's army and in the enemy's army. The input continues until the end of file.
+- **Output:** For each line, print the difference between the two numbers.
+- **Rules / constraints:** The difference is always the larger number minus the smaller one, so the answer is never negative. The numbers can be as large as 2^32.
+- **Core task:** Find the larger number and subtract the smaller number from it.
 
 ## 3. Thinking Logic and Solution Strategy
 
@@ -29,32 +27,32 @@ Explain how you thought about the problem and how you decided on your final appr
 
 ### Initial Thoughts
 
-- What was your first idea?
-- What difficulty, risk, or ambiguity did you notice at the beginning?
-- Why was the initial idea insufficient or inefficient?
+- My first idea was to use `if` to check which number is larger, and put the larger one in front of the subtraction (`a-b` if `a` is larger, otherwise `-(a-b)`).
+- I did not think about the case where the two numbers are equal, and I did not check how large the input values can be.
+- Because of this, my first version printed nothing when `a == b`, and it could not read values larger than the `int` range.
 
 ### Final Strategy
 
-- What method did you finally use?
-- Why does this method work?
-- What edge cases did you consider?
+- I kept the same idea: compare the two numbers and always subtract the smaller one from the larger one.
+- I changed the variables to `long long` so values up to 2^32 can be stored.
+- I changed `else if (a-b<0)` to `else`, so every case (larger, smaller, or equal) prints an answer.
+- Edge cases considered: equal numbers (`5 5` → `0`), and the largest values (`0 4294967295`).
 
 ### Complexity Analysis
 
-- **Time Complexity:** 
-- **Space Complexity:** 
-- Explain why these bounds satisfy the problem constraints.
+- **Time Complexity:** O(1) per input line, O(n) in total for n lines.
+- **Space Complexity:** O(1), only two variables are stored.
+- Each line needs only one comparison and one subtraction, so the program easily runs within the time limit.
 
 ## 4. Pseudocode
 
-Write the main steps of your solution before showing the actual code. Include important conditions and loop boundaries.
-
 ```text
 START
-1. 
-2. 
-3. 
-4. 
+1. While two numbers a and b can be read (as long long):
+2.     If a - b > 0:
+3.         print a - b
+4.     Else:                      // covers a < b and a == b
+5.         print -(a - b)
 END
 ```
 

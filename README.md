@@ -22,6 +22,16 @@ Archive of all code developed in C++ Programming Laboratory (I) this semester: o
 
 Each problem folder contains a `README.md` written from the [README template](./README_template.md) and a `src` directory with the source code.
 
+### Progress (2026/11/28 Checkpoint)
+
+- **Done:** All code submitted to the course online judge for the on-site examinations has been archived in each problem's `src` directory. Every problem was tested and diagnosed with AI assistance; the results are recorded in Section 5 (Fail Code), Section 6 (Test Evidence), and Section 8 (AI Usage Record) of each README.
+- **In progress:**
+  - Fixing the problems that did not pass in class and submitting the corrected versions.
+  - Writing the problems that were not submitted in class.
+  - Writing Sections 2, 3, 4, and 7 of each README in my own words.
+  - Adding before-class exercises and after-class practices (bonus).
+- **Plan:** These will be completed before the end of the semester.
+
 ### Folder Structure
 
 ```

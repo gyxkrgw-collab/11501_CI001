@@ -43,7 +43,9 @@ Each problem folder contains a `README.md` written from the [README template](./
 └── README.md
 ```
 
-### On-Site Examinations (Regular)
+### On-Site Examinations
+
+Regular problems are required; problems marked (Bonus) are bonus problems.
 
 | Week | Folder | Problem | Status |
 |---|---|---|---|
@@ -69,6 +71,9 @@ Each problem folder contains a `README.md` written from the [README template](./
 | 11 | [Week11_20_UVa496](./On-Site_Examinations/Week11_20_UVa496/) | [UVa 496 - Simply Subsets](https://onlinejudge.org/external/4/496.pdf) | Not submitted in class |
 | 12 | [Week12_21_UVa11875](./On-Site_Examinations/Week12_21_UVa11875/) | [UVa 11875 - Brick Game](https://onlinejudge.org/external/118/11875.pdf) | Not submitted in class |
 | 12 | [Week12_22_UVa11942](./On-Site_Examinations/Week12_22_UVa11942/) | [UVa 11942 - Lumberjack Sequencing](https://onlinejudge.org/external/119/11942.pdf) | Not submitted in class |
+| 13 | [Week13_23_UVa12250](./On-Site_Examinations/Week13_23_UVa12250/) | [UVa 12250 - Language Detection](https://onlinejudge.org/external/122/12250.pdf) | Accepted (after WA) |
+| 13 | [Week13_24_UVa12403](./On-Site_Examinations/Week13_24_UVa12403/) | [UVa 12403 - Save Setu](https://onlinejudge.org/external/124/12403.pdf) | Accepted |
+| 13 | [Week13_25_UVa12503](./On-Site_Examinations/Week13_25_UVa12503/) | [UVa 12503 - Robot Instructions](https://onlinejudge.org/external/125/12503.pdf) (Bonus) | Accepted |
 
 ### Before-Class Exercises (Bonus)
 

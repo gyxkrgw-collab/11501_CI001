@@ -27,32 +27,32 @@ Explain how you thought about the problem and how you decided on your final appr
 
 ### Initial Thoughts
 
-- What was your first idea?
-- What difficulty, risk, or ambiguity did you notice at the beginning?
-- Why was the initial idea insufficient or inefficient?
+- First, read `t`, then repeat the comparison exactly `t` times.
+- The main risk is the loop boundary: running the loop one time too many or one time too few.
 
 ### Final Strategy
 
-- What method did you finally use?
-- Why does this method work?
-- What edge cases did you consider?
+- I used a `for` loop that starts at `i = 0` and runs while `i < t`, so it runs exactly `t` times (i = 0, 1, ..., t-1).
+- If the loop started at `i = 1`, the condition would need to be `i <= t` to still run `t` times.
+- In each iteration, read `a` and `b`, and use `if / else if / else` to print `>`, `<`, or `=`. The last `else` covers the equal case, so every pair prints exactly one symbol.
+- Edge cases considered: equal numbers, negative numbers, and large values.
 
 ### Complexity Analysis
 
-- **Time Complexity:** 
-- **Space Complexity:** 
-- Explain why these bounds satisfy the problem constraints.
+- **Time Complexity:** O(t), one comparison per test case.
+- **Space Complexity:** O(1), only a few variables are stored.
+- Each test case needs only one comparison, so the program easily runs within the time limit.
 
 ## 4. Pseudocode
 
-Write the main steps of your solution before showing the actual code. Include important conditions and loop boundaries.
-
 ```text
 START
-1. 
-2. 
-3. 
-4. 
+1. Read t
+2. For i from 0 while i < t:
+3.     Read a and b
+4.     If a > b: print ">"
+5.     Else if a < b: print "<"
+6.     Else: print "="          // a == b
 END
 ```
 
@@ -120,19 +120,15 @@ Note any tests that initially failed and how the final solution resolved them.
 
 ### Key Differences
 
-| Item | Fail Code | Correct Code |
-|---|---|---|
-| Logic |  |  |
-| Edge Cases |  |  |
-| Output Handling |  |  |
-| Complexity |  |  |
-| Code Quality |  |  |
+This problem was accepted on the first submission, so there is no failing version to compare.
 
 ### Reflection
 
-- **Root cause:** What specific assumption, knowledge gap, or coding habit caused the issue?
-- **Lesson learned:** What did debugging or reviewing this problem teach you?
-- **Next action:** What concrete step will you take when solving a similar problem again?
+- **Root cause:** No error occurred. The most likely mistake in this problem is a wrong loop boundary.
+- **Lesson learned:**
+  - When the loop starts at `i = 0`, the condition is `i < t`; when it starts at `i = 1`, the condition must be `i <= t`. Both run exactly `t` times.
+  - Another way to run `t` times is `while (t--)`: the value of `t` is checked first and then decreased, so the loop stops after `t` runs. `while (--t)` decreases `t` first, so it runs one time fewer.
+- **Next action:** When I write a loop that must run a fixed number of times, I will check the start value and the condition together to make sure the count is correct.
 
 ## 8. AI Usage Disclaimer
 

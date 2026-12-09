@@ -16,12 +16,10 @@ Use this template to document your problem-solving process and identify concrete
 
 ## 2. Problem Statement in My Own Words
 
-Describe the problem in your own language. Do not copy the original statement.
-
-- What is the input?
-- What is the expected output?
-- What are the main rules or constraints?
-- What is the core task you must solve?
+- **Input:** The first number tells how many test cases there are. After that, each test case has two numbers.
+- **Output:** For each test case, print the symbol that shows how the two numbers compare: `>`, `<`, or `=`.
+- **Rules / constraints:** The program must read exactly as many pairs as the first number says.
+- **Core task:** Compare the size of the two numbers and print the matching comparison symbol.
 
 ## 3. Thinking Logic and Solution Strategy
 

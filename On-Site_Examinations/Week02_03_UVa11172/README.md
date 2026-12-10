@@ -103,7 +103,8 @@ int main() {
 
 **Why it works:**
 
-- (to be written in my own words)
+- The `for` loop starts at `i = 0` and runs while `i < t`, so exactly `t` pairs are read.
+- `if / else if / else` covers all three possible relations, and the final `else` handles `a == b`, so every pair prints exactly one symbol.
 
 ### Rewritten Version (after class)
 

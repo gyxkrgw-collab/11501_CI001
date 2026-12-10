@@ -16,12 +16,10 @@ Use this template to document your problem-solving process and identify concrete
 
 ## 2. Problem Statement in My Own Words
 
-Describe the problem in your own language. Do not copy the original statement.
-
-- What is the input?
-- What is the expected output?
-- What are the main rules or constraints?
-- What is the core task you must solve?
+- **Input:** The first number `T` is the number of test cases. Each test case has `n` instructions: `LEFT`, `RIGHT`, or `SAME AS i`.
+- **Output:** For each test case, print the robot's final position. It starts at position 0.
+- **Rules / constraints:** `LEFT` moves −1, `RIGHT` moves +1, and `SAME AS i` repeats the move of the i-th instruction (counting from 1).
+- **Core task:** Work out the move of each instruction and add them up.
 
 ## 3. Thinking Logic and Solution Strategy
 
@@ -29,32 +27,34 @@ Explain how you thought about the problem and how you decided on your final appr
 
 ### Initial Thoughts
 
-- What was your first idea?
-- What difficulty, risk, or ambiguity did you notice at the beginning?
-- Why was the initial idea insufficient or inefficient?
+- `SAME AS i` needs the move of an earlier instruction, so I have to remember every instruction's move, not only the total.
 
 ### Final Strategy
 
-- What method did you finally use?
-- Why does this method work?
-- What edge cases did you consider?
+- Store each instruction's move (−1 or +1) in a `vector<int>`.
+- For `SAME AS i`, read and skip the word `AS`, then copy `letter[i-1]` (the vector starts from index 0).
+- Add all stored moves to get the final position.
+- Edge cases considered: `SAME AS` pointing to another `SAME AS` instruction (works because the stored value is already −1 or +1).
 
 ### Complexity Analysis
 
-- **Time Complexity:** 
-- **Space Complexity:** 
-- Explain why these bounds satisfy the problem constraints.
+- **Time Complexity:** O(n) per test case.
+- **Space Complexity:** O(n) for the stored moves.
+- Each instruction is processed once, and `n` is small.
 
 ## 4. Pseudocode
 
-Write the main steps of your solution before showing the actual code. Include important conditions and loop boundaries.
-
 ```text
 START
-1. 
-2. 
-3. 
-4. 
+1. Read T
+2. Repeat T times:
+3.     Read n; moves = empty list
+4.     Repeat n times:
+5.         Read word
+6.         If LEFT: add -1
+7.         Else if RIGHT: add +1
+8.         Else (SAME): read "AS" and i; add moves[i-1]
+9.     print sum of moves
 END
 ```
 
@@ -105,7 +105,7 @@ int main(){
 
 **Why it works:**
 
-- (to be written in my own words)
+- Each stored value is the actual move (−1 or +1), so copying `moves[i-1]` gives the correct move even if instruction `i` was itself a `SAME AS`.
 
 ## 6. Test Evidence
 
@@ -123,19 +123,13 @@ Note any tests that initially failed and how the final solution resolved them.
 
 ### Key Differences
 
-| Item | Fail Code | Correct Code |
-|---|---|---|
-| Logic |  |  |
-| Edge Cases |  |  |
-| Output Handling |  |  |
-| Complexity |  |  |
-| Code Quality |  |  |
+This problem was accepted on the first submission, so there is no failing version to compare.
 
 ### Reflection
 
-- **Root cause:** What specific assumption, knowledge gap, or coding habit caused the issue?
-- **Lesson learned:** What did debugging or reviewing this problem teach you?
-- **Next action:** What concrete step will you take when solving a similar problem again?
+- **Root cause:** No error occurred. The most likely mistake in this problem: Using `i` instead of `i-1` as the index, or forgetting to read the word `AS`.
+- **Lesson learned:** When an instruction refers to an earlier one, storing the results in a vector makes it easy to look them up.
+- **Next action:** When the problem counts from 1 but arrays count from 0, I will always check the index with `- 1`.
 
 ## 8. AI Usage Disclaimer
 
@@ -148,7 +142,7 @@ Record which AI tools, if any, were used for each problem and how they were used
 
 | Problem ID / Title | AI Tool Used | How It Was Used | Verification Performed Independently |
 |---|---|---|---|
-| UVa 12503 | Claude (Claude Code) | Ran my code on the sample and extra test cases and drafted the test table | (to be filled in: how I checked the results myself) |
+| UVa 12503 | Claude (Claude Code) | Ran my code on the sample and extra test cases; drafted Sections 2, 3, 4, 5 (Why it works), 6 and 7 from my accepted code | Pending: I will read the drafts and confirm they match how I solved the problem |
 
 ## 9. Final Re-review Checklist
 

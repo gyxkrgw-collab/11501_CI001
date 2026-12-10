@@ -16,12 +16,10 @@ Use this template to document your problem-solving process and identify concrete
 
 ## 2. Problem Statement in My Own Words
 
-Describe the problem in your own language. Do not copy the original statement.
-
-- What is the input?
-- What is the expected output?
-- What are the main rules or constraints?
-- What is the core task you must solve?
+- **Input:** One positive integer `n` per line (up to 2,000,000,000). The input ends with `0`.
+- **Output:** For each `n`, print the single-digit result `g(n)`.
+- **Rules / constraints:** `f(n)` is the sum of the digits of `n`. Keep applying it until only one digit is left.
+- **Core task:** Repeatedly add the digits of `n` until `n` is less than 10.
 
 ## 3. Thinking Logic and Solution Strategy
 
@@ -29,32 +27,31 @@ Explain how you thought about the problem and how you decided on your final appr
 
 ### Initial Thoughts
 
-- What was your first idea?
-- What difficulty, risk, or ambiguity did you notice at the beginning?
-- Why was the initial idea insufficient or inefficient?
+- The direct idea is: add all the digits of `n`, and repeat while the result still has two or more digits.
+- I need to stop the program when the input is `0`, and use a type that can hold numbers up to 2 × 10^9.
 
 ### Final Strategy
 
-- What method did you finally use?
-- Why does this method work?
-- What edge cases did you consider?
+- Use `long long n` and stop when `n == 0`.
+- While `n >= 10`, replace `n` with `n / 10 + n % 10` (all digits except the last, plus the last digit).
+- This is not exactly “add all digits at once”, but each step keeps the same remainder when divided by 9 and makes the number smaller, so it reaches the same single-digit answer.
+- Edge cases considered: `n` is already one digit (printed directly), and large values such as 2,000,000,000.
 
 ### Complexity Analysis
 
-- **Time Complexity:** 
-- **Space Complexity:** 
-- Explain why these bounds satisfy the problem constraints.
+- **Time Complexity:** O(log n) steps per number in practice (each step removes about one digit).
+- **Space Complexity:** O(1).
+- Each number needs only a few steps, so the program easily runs within the time limit.
 
 ## 4. Pseudocode
 
-Write the main steps of your solution before showing the actual code. Include important conditions and loop boundaries.
-
 ```text
 START
-1. 
-2. 
-3. 
-4. 
+1. While n can be read:
+2.     If n == 0: stop
+3.     While n >= 10:
+4.         n = n / 10 + n % 10
+5.     print n
 END
 ```
 
@@ -104,7 +101,8 @@ int main()
 
 **Why it works:**
 
-- (to be written in my own words)
+- `n % 10` is the last digit and `n / 10` is the rest of the number, so `n / 10 + n % 10` is always smaller than `n` when `n >= 10`, and the loop ends.
+- Each step keeps the value of `n mod 9`, so the final one-digit number is the same as repeatedly adding all digits.
 
 ## 6. Test Evidence
 
@@ -122,19 +120,13 @@ Note any tests that initially failed and how the final solution resolved them.
 
 ### Key Differences
 
-| Item | Fail Code | Correct Code |
-|---|---|---|
-| Logic |  |  |
-| Edge Cases |  |  |
-| Output Handling |  |  |
-| Complexity |  |  |
-| Code Quality |  |  |
+This problem was accepted on the first submission, so there is no failing version to compare.
 
 ### Reflection
 
-- **Root cause:** What specific assumption, knowledge gap, or coding habit caused the issue?
-- **Lesson learned:** What did debugging or reviewing this problem teach you?
-- **Next action:** What concrete step will you take when solving a similar problem again?
+- **Root cause:** No error occurred. The most likely mistake in this problem: Forgetting to stop at `0`, using `int` for large inputs, or adding the digits only once instead of repeating until one digit remains.
+- **Lesson learned:** `% 10` gets the last digit and `/ 10` removes it. These two operations are the basic tools for digit problems.
+- **Next action:** For digit problems, I will use `% 10` and `/ 10` in a loop, and check when the loop should stop.
 
 ## 8. AI Usage Disclaimer
 
@@ -147,7 +139,7 @@ Record which AI tools, if any, were used for each problem and how they were used
 
 | Problem ID / Title | AI Tool Used | How It Was Used | Verification Performed Independently |
 |---|---|---|---|
-| UVa 11332 | Claude (Claude Code) | Ran my code on the sample and extra test cases and drafted the test table | (to be filled in: how I checked the results myself) |
+| UVa 11332 | Claude (Claude Code) | Ran my code on the sample and extra test cases; drafted Sections 2, 3, 4, 5 (Why it works), 6 and 7 from my accepted code | Pending: I will read the drafts and confirm they match how I solved the problem |
 
 ## 9. Final Re-review Checklist
 

@@ -16,12 +16,10 @@ Use this template to document your problem-solving process and identify concrete
 
 ## 2. Problem Statement in My Own Words
 
-Describe the problem in your own language. Do not copy the original statement.
-
-- What is the input?
-- What is the expected output?
-- What are the main rules or constraints?
-- What is the core task you must solve?
+- **Input:** Each line has two channels `a` and `b` (0–99). The input ends with `-1 -1`.
+- **Output:** For each line, print the minimum number of button presses to go from channel `a` to channel `b`.
+- **Rules / constraints:** The remote has only up and down buttons, and the channels wrap around: pressing up on 99 goes to 0, and pressing down on 0 goes to 99.
+- **Core task:** Find the shorter way around the circle of 100 channels.
 
 ## 3. Thinking Logic and Solution Strategy
 
@@ -29,32 +27,28 @@ Explain how you thought about the problem and how you decided on your final appr
 
 ### Initial Thoughts
 
-- What was your first idea?
-- What difficulty, risk, or ambiguity did you notice at the beginning?
-- Why was the initial idea insufficient or inefficient?
+- The first idea is to use the difference `|a - b|`, but this only counts one direction.
+- Because the channels wrap around, going the other way can be shorter (for example, from 0 to 99 only needs 1 press).
 
 ### Final Strategy
 
-- What method did you finally use?
-- Why does this method work?
-- What edge cases did you consider?
+- Compute `diff = |a - b|`. Going the other way around takes `100 - diff` presses.
+- Print `min(diff, 100 - diff)`.
+- Edge cases considered: `a == b` (0 presses), and the wrap-around case `0 99` (1 press).
 
 ### Complexity Analysis
 
-- **Time Complexity:** 
-- **Space Complexity:** 
-- Explain why these bounds satisfy the problem constraints.
+- **Time Complexity:** O(n) for n lines (O(1) per line).
+- **Space Complexity:** O(1).
+- Each line needs only a subtraction and a comparison.
 
 ## 4. Pseudocode
 
-Write the main steps of your solution before showing the actual code. Include important conditions and loop boundaries.
-
 ```text
 START
-1. 
-2. 
-3. 
-4. 
+1. While a and b can be read and not (a == -1 and b == -1):
+2.     diff = |a - b|
+3.     print min(diff, 100 - diff)
 END
 ```
 
@@ -86,7 +80,7 @@ int main(){
 
 **Why it works:**
 
-- (to be written in my own words)
+- There are only two ways to move: one direction takes `diff` presses and the other takes `100 - diff`. Taking the minimum gives the shortest one.
 
 ## 6. Test Evidence
 
@@ -104,19 +98,13 @@ Note any tests that initially failed and how the final solution resolved them.
 
 ### Key Differences
 
-| Item | Fail Code | Correct Code |
-|---|---|---|
-| Logic |  |  |
-| Edge Cases |  |  |
-| Output Handling |  |  |
-| Complexity |  |  |
-| Code Quality |  |  |
+This problem was accepted on the first submission, so there is no failing version to compare.
 
 ### Reflection
 
-- **Root cause:** What specific assumption, knowledge gap, or coding habit caused the issue?
-- **Lesson learned:** What did debugging or reviewing this problem teach you?
-- **Next action:** What concrete step will you take when solving a similar problem again?
+- **Root cause:** No error occurred. The most likely mistake in this problem: Forgetting the wrap-around, so only `|a - b|` is printed (for `0 99` this gives 99 instead of 1).
+- **Lesson learned:** When values are on a circle (channels, clock hours, angles), the distance has two directions and I should take the smaller one.
+- **Next action:** When a problem has values that wrap around, I will check both directions.
 
 ## 8. AI Usage Disclaimer
 
@@ -129,7 +117,7 @@ Record which AI tools, if any, were used for each problem and how they were used
 
 | Problem ID / Title | AI Tool Used | How It Was Used | Verification Performed Independently |
 |---|---|---|---|
-| UVa 12468 | Claude (Claude Code) | Ran my code on the sample and extra test cases and drafted the test table | (to be filled in: how I checked the results myself) |
+| UVa 12468 | Claude (Claude Code) | Ran my code on the sample and extra test cases; drafted Sections 2, 3, 4, 5 (Why it works), 6 and 7 from my accepted code | Pending: I will read the drafts and confirm they match how I solved the problem |
 
 ## 9. Final Re-review Checklist
 

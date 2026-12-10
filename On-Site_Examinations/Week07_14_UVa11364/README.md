@@ -16,12 +16,10 @@ Use this template to document your problem-solving process and identify concrete
 
 ## 2. Problem Statement in My Own Words
 
-Describe the problem in your own language. Do not copy the original statement.
-
-- What is the input?
-- What is the expected output?
-- What are the main rules or constraints?
-- What is the core task you must solve?
+- **Input:** The first number is the number of test cases. Each test case has `n` and then the positions of `n` stores (0–99) on a straight street.
+- **Output:** For each test case, print the minimum distance Michael has to walk to visit all stores and return to his car.
+- **Rules / constraints:** He can park anywhere. He must visit every store and come back to the car.
+- **Core task:** Find the shortest round trip that covers all stores.
 
 ## 3. Thinking Logic and Solution Strategy
 
@@ -29,32 +27,30 @@ Explain how you thought about the problem and how you decided on your final appr
 
 ### Initial Thoughts
 
-- What was your first idea?
-- What difficulty, risk, or ambiguity did you notice at the beginning?
-- Why was the initial idea insufficient or inefficient?
+- The car position seems important, but any parking spot between the leftmost and rightmost store gives the same walk: go to one end, then to the other end, then back.
 
 ### Final Strategy
 
-- What method did you finally use?
-- Why does this method work?
-- What edge cases did you consider?
+- Find the largest position `m` and the smallest position `M`.
+- The answer is `(m - M) × 2`: walking from one end to the other and back.
+- Edge cases considered: only one store (answer 0), and stores at 0 and 99 (answer 198).
 
 ### Complexity Analysis
 
-- **Time Complexity:** 
-- **Space Complexity:** 
-- Explain why these bounds satisfy the problem constraints.
+- **Time Complexity:** O(n) per test case.
+- **Space Complexity:** O(1); positions are not stored.
+- Each position is read and compared once.
 
 ## 4. Pseudocode
 
-Write the main steps of your solution before showing the actual code. Include important conditions and loop boundaries.
-
 ```text
 START
-1. 
-2. 
-3. 
-4. 
+1. Read T
+2. For t from 1 to T:
+3.     Read n
+4.     max = 0, min = 100
+5.     Repeat n times: read s; update max and min
+6.     print (max - min) * 2
 END
 ```
 
@@ -96,7 +92,8 @@ int main(){
 
 **Why it works:**
 
-- (to be written in my own words)
+- Any route that visits both the leftmost and rightmost store and returns must cover the segment between them twice, and parking inside that segment achieves exactly `2 × (max - min)`.
+- `min` starts at 100 because all positions are less than 100, and `max` starts at 0.
 
 ## 6. Test Evidence
 
@@ -114,19 +111,13 @@ Note any tests that initially failed and how the final solution resolved them.
 
 ### Key Differences
 
-| Item | Fail Code | Correct Code |
-|---|---|---|
-| Logic |  |  |
-| Edge Cases |  |  |
-| Output Handling |  |  |
-| Complexity |  |  |
-| Code Quality |  |  |
+This problem was accepted on the first submission, so there is no failing version to compare.
 
 ### Reflection
 
-- **Root cause:** What specific assumption, knowledge gap, or coding habit caused the issue?
-- **Lesson learned:** What did debugging or reviewing this problem teach you?
-- **Next action:** What concrete step will you take when solving a similar problem again?
+- **Root cause:** No error occurred. The most likely mistake in this problem: Forgetting to multiply by 2 (the return trip), or starting `min` at 0 so it never updates.
+- **Lesson learned:** Thinking about the shape of the route first can turn the problem into a simple max/min calculation.
+- **Next action:** Before writing code, I will draw a small example to find the pattern.
 
 ## 8. AI Usage Disclaimer
 
@@ -139,7 +130,7 @@ Record which AI tools, if any, were used for each problem and how they were used
 
 | Problem ID / Title | AI Tool Used | How It Was Used | Verification Performed Independently |
 |---|---|---|---|
-| UVa 11364 | Claude (Claude Code) | Ran my code on the sample and extra test cases and drafted the test table | (to be filled in: how I checked the results myself) |
+| UVa 11364 | Claude (Claude Code) | Ran my code on the sample and extra test cases; drafted Sections 2, 3, 4, 5 (Why it works), 6 and 7 from my accepted code | Pending: I will read the drafts and confirm they match how I solved the problem |
 
 ## 9. Final Re-review Checklist
 

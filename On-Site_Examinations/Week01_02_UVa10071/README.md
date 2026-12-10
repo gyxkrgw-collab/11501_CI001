@@ -16,12 +16,10 @@ Use this template to document your problem-solving process and identify concrete
 
 ## 2. Problem Statement in My Own Words
 
-Describe the problem in your own language. Do not copy the original statement.
-
-- What is the input?
-- What is the expected output?
-- What are the main rules or constraints?
-- What is the core task you must solve?
+- **Input:** Each line has two integers: a velocity `v` and a time `t`. The input continues until the end of file.
+- **Output:** For each line, print the displacement after twice the given time.
+- **Rules / constraints:** The particle moves with constant acceleration, and its velocity at time `t` is `v`. Then the displacement in time `2t` is `v × 2t`. `v` can be negative (−100 ≤ v ≤ 100, 0 ≤ t ≤ 200).
+- **Core task:** Read each pair and print `v × t × 2`.
 
 ## 3. Thinking Logic and Solution Strategy
 
@@ -29,32 +27,26 @@ Explain how you thought about the problem and how you decided on your final appr
 
 ### Initial Thoughts
 
-- What was your first idea?
-- What difficulty, risk, or ambiguity did you notice at the beginning?
-- Why was the initial idea insufficient or inefficient?
+- The problem looks like a physics problem, but after using the formula, the answer is only one multiplication: `v × t × 2`.
+- The only thing to check is whether the result fits in `int`: the largest value is 100 × 200 × 2 = 40000, so `int` is enough.
 
 ### Final Strategy
 
-- What method did you finally use?
-- Why does this method work?
-- What edge cases did you consider?
+- Read `v` and `t` in a `while (cin >> v >> t)` loop until the end of file, and print `v * t * 2` for each line.
+- Edge cases considered: `v` is negative (the answer is negative), and `t = 0` (the answer is 0).
 
 ### Complexity Analysis
 
-- **Time Complexity:** 
-- **Space Complexity:** 
-- Explain why these bounds satisfy the problem constraints.
+- **Time Complexity:** O(n) for n lines (O(1) per line).
+- **Space Complexity:** O(1).
+- Each line needs one multiplication, so the program easily runs within the time limit.
 
 ## 4. Pseudocode
 
-Write the main steps of your solution before showing the actual code. Include important conditions and loop boundaries.
-
 ```text
 START
-1. 
-2. 
-3. 
-4. 
+1. While v and t can be read:
+2.     print v * t * 2
 END
 ```
 
@@ -82,7 +74,8 @@ int main (){
 
 **Why it works:**
 
-- (to be written in my own words)
+- The displacement in time `2t` equals `v × 2t`, which is exactly what the program prints.
+- The loop reads until end of file, so every input line produces one output line.
 
 ## 6. Test Evidence
 
@@ -100,19 +93,13 @@ Note any tests that initially failed and how the final solution resolved them.
 
 ### Key Differences
 
-| Item | Fail Code | Correct Code |
-|---|---|---|
-| Logic |  |  |
-| Edge Cases |  |  |
-| Output Handling |  |  |
-| Complexity |  |  |
-| Code Quality |  |  |
+This problem was accepted on the first submission, so there is no failing version to compare.
 
 ### Reflection
 
-- **Root cause:** What specific assumption, knowledge gap, or coding habit caused the issue?
-- **Lesson learned:** What did debugging or reviewing this problem teach you?
-- **Next action:** What concrete step will you take when solving a similar problem again?
+- **Root cause:** No error occurred. The most likely mistake in this problem: Forgetting that the input has no count and must be read until end of file, or using the wrong formula (`v × t` instead of `v × t × 2`).
+- **Lesson learned:** Some problems look complicated (physics), but after understanding the formula, the code can be very short. `while (cin >> ...)` is the standard way to read input until end of file.
+- **Next action:** Before coding, I will first find the formula and check the largest possible result to choose the right data type.
 
 ## 8. AI Usage Disclaimer
 
@@ -125,7 +112,7 @@ Record which AI tools, if any, were used for each problem and how they were used
 
 | Problem ID / Title | AI Tool Used | How It Was Used | Verification Performed Independently |
 |---|---|---|---|
-| UVa 10071 | Claude (Claude Code) | Ran my code on the sample and extra test cases and drafted the test table | (to be filled in: how I checked the results myself) |
+| UVa 10071 | Claude (Claude Code) | Ran my code on the sample and extra test cases; drafted Sections 2, 3, 4, 5 (Why it works), 6 and 7 from my accepted code | Pending: I will read the drafts and confirm they match how I solved the problem |
 
 ## 9. Final Re-review Checklist
 

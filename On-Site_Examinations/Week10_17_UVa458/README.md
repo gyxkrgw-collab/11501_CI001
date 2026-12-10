@@ -9,7 +9,7 @@ Use this template to document your problem-solving process and identify concrete
 - **Problem Title:** The Decoder
 - **Problem Link:** [https://onlinejudge.org/external/4/458.pdf](https://onlinejudge.org/external/4/458.pdf)
 - **Language / Version:** C++17
-- **Submission Result:** Wrong Answer (in class) — fix in progress
+- **Submission Result:** Wrong Answer (in class) → fixed version written; not yet verified on the course online judge
 - **Source Code (Initial/Fail):** [src/UVa458_fail.cpp](./src/UVa458_fail.cpp)
 - **Source Code (Final/Accepted):** [src/UVa458.cpp](./src/UVa458.cpp)
 - **Review Date:** 
@@ -85,20 +85,21 @@ int main(){
 
 ```cpp
 #include <bits/stdc++.h>
-
 using namespace std;
-
-// Paste the corrected or accepted version here.
-
-int main() {
-    return 0;
+int main(){
+    string line;
+    while(getline(cin, line)){
+        if(!line.empty() && line.back()=='\r') line.pop_back();
+        for(char &c : line) c=c-7;
+        cout<<line<<'\n';
+    }
 }
 ```
 
 **Why it works:**
 
-- Explain the invariant, key condition, or reasoning that establishes correctness.
-- Explain how the correction handles the previously failing scenario.
+- If a line ends with the Windows line-ending character `\r`, it is removed with `pop_back()` before decoding, so it is never shifted into an invisible control character.
+- Every other character is still decoded by subtracting 7, which was already correct in the first version.
 
 ## 6. Test Evidence
 
@@ -106,8 +107,8 @@ Record representative tests used to verify the solution.
 
 | Test Category | Input Summary | Expected Result | Actual Result | Purpose |
 |---|---|---|---|---|
-| Normal case | `1PIT'pz'h'{yhklthyr'vm'{ol'Pu{lyuh{pvuhs'I\|zpulzz'Thjopulz'Jvywvyh{pvu5` | `*IBM is a trademark of the International Business Machines Corporation.` | Fail: `*IBM is a trademark of the International Business Machines Corporation.` | Sample line from the problem |
-| Edge case | `1PIT'pz'h'{yhklthyr'vm'{ol'Pu{lyuh{pvuhs'I\|zpulzz'Thjopulz'Jvywvyh{pvu5\r` | `*IBM is a trademark of the International Business Machines Corporation.` | Fail: `*IBM is a trademark of the International Business Machines Corporation.<ASCII 6>` | Input with Windows line endings (\r\n) |
+| Normal case | `1PIT'pz'h'{yhklthyr'vm'{ol'Pu{lyuh{pvuhs'I\|zpulzz'Thjopulz'Jvywvyh{pvu5` | `*IBM is a trademark of the International Business Machines Corporation.` | Fail: `*IBM is a trademark of the International Business Machines Corporation.`<br>Final: `*IBM is a trademark of the International Business Machines Corporation.` | Sample line from the problem |
+| Edge case | `1PIT'pz'h'{yhklthyr'vm'{ol'Pu{lyuh{pvuhs'I\|zpulzz'Thjopulz'Jvywvyh{pvu5\r` | `*IBM is a trademark of the International Business Machines Corporation.` | Fail: `*IBM is a trademark of the International Business Machines Corporation.<ASCII 6>`<br>Final: `*IBM is a trademark of the International Business Machines Corporation.` | Input with Windows line endings (\r\n) |
 
 Note any tests that initially failed and how the final solution resolved them.
 
@@ -140,7 +141,7 @@ Record which AI tools, if any, were used for each problem and how they were used
 
 | Problem ID / Title | AI Tool Used | How It Was Used | Verification Performed Independently |
 |---|---|---|---|
-| UVa 458 | Claude (Claude Code) | Ran my in-class code on the sample and extra test cases, diagnosed why it fails, and drafted the Fail Code explanation and test table | (to be filled in: how I checked the diagnosis myself) |
+| UVa 458 | Claude (Claude Code) | Ran my in-class code on the sample and extra test cases, diagnosed why it fails, wrote the fixed version (removing the trailing `\r`), and drafted the Fail Code explanation and test table | (to be filled in: how I checked the diagnosis myself) |
 
 ## 9. Final Re-review Checklist
 

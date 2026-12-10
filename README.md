@@ -65,7 +65,7 @@ Regular problems are required; problems marked (Bonus) are bonus problems.
 | 7 | [Week07_14_UVa11364](./On-Site_Examinations/Week07_14_UVa11364/) | [UVa 11364 - Optimal Parking](https://onlinejudge.org/external/113/11364.pdf) | Accepted |
 | 9 | [Week09_15_UVa494](./On-Site_Examinations/Week09_15_UVa494/) | [UVa 494 - Kindergarten Counting Game](https://onlinejudge.org/external/4/494.pdf) | In progress (WA in class) |
 | 9 | [Week09_16_UVa10008](./On-Site_Examinations/Week09_16_UVa10008/) | [UVa 10008 - What's Cryptanalysis?](https://onlinejudge.org/external/100/10008.pdf) | Not submitted in class |
-| 10 | [Week10_17_UVa458](./On-Site_Examinations/Week10_17_UVa458/) | [UVa 458 - The Decoder](https://onlinejudge.org/external/4/458.pdf) | In progress (WA in class) |
+| 10 | [Week10_17_UVa458](./On-Site_Examinations/Week10_17_UVa458/) | [UVa 458 - The Decoder](https://onlinejudge.org/external/4/458.pdf) | Fixed, to be verified on OJ |
 | 10 | [Week10_18_UVa272](./On-Site_Examinations/Week10_18_UVa272/) | [UVa 272 - TeX Quotes](https://onlinejudge.org/external/2/272.pdf) | In progress (incomplete in class) |
 | 11 | [Week11_19_UVa10282](./On-Site_Examinations/Week11_19_UVa10282/) | [UVa 10282 - BabelFish](https://onlinejudge.org/external/102/10282.pdf) | In progress (placeholder in class) |
 | 11 | [Week11_20_UVa496](./On-Site_Examinations/Week11_20_UVa496/) | [UVa 496 - Simply Subsets](https://onlinejudge.org/external/4/496.pdf) | Not submitted in class |

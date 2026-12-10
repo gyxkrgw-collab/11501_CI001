@@ -12,6 +12,7 @@ Use this template to document your problem-solving process and identify concrete
 - **Submission Result:** Accepted
 - **Source Code (Initial/Fail):** [src/UVa11172.cpp](./src/UVa11172.cpp)
 - **Source Code (Final/Accepted):** [src/UVa11172.cpp](./src/UVa11172.cpp)
+- **Source Code (Rewritten after class):** [src/UVa11172_rewrite.cpp](./src/UVa11172_rewrite.cpp)
 - **Review Date:** 
 
 ## 2. Problem Statement in My Own Words
@@ -103,6 +104,29 @@ int main() {
 **Why it works:**
 
 - (to be written in my own words)
+
+### Rewritten Version (after class)
+
+After class, I rewrote the solution using `while (a--)` instead of a `for` loop. This version was not submitted in class; it is kept here to compare the two ways of repeating a loop `t` times.
+
+```cpp
+#include <bits/stdc++.h>
+using namespace std;
+int main(){
+    int a;
+    cin>>a;
+    while(a--){
+        int b,c;
+        cin>>b>>c;
+        if(b>c)cout<<">"<<endl;
+        else if(c>b)cout<<"<"<<endl;
+        else cout<<"="<<endl;
+    }
+}
+```
+
+- `while (a--)` checks the current value of `a` and then decreases it, so the loop runs exactly `a` times.
+- It produces the same output as the in-class version on all tests in Section 6.
 
 ## 6. Test Evidence
 
